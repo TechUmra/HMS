@@ -1,0 +1,36 @@
+# Python
+backend/venv/
+backend/__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Django
+backend/db.sqlite3
+backend/*.sqlite3
+
+# Environment / secrets
+.env
+*.env
+
+# Node
+frontend/node_modules/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/.npm/
+
+# Frontend builds
+frontend/build/
+frontend/dist/
+
+# Mobile dependencies/build
+mobile/node_modules/
+mobile/build/
+mobile/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

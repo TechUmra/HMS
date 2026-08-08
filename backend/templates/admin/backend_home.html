@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{% static 'backend_home.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1>Medi Track</h1>
+      <p class="quote">{{ quote }}</p>
+      <div class="cta">
+        <a class="btn" href="/admin/">Go to Admin</a>
+        <a class="btn ghost" href="/api/">API Root</a>
+      </div>
+    </div>
+    <div class="heartbeat" aria-hidden="true">
+      <svg viewBox="0 0 100 100" class="hb-svg"><path d="M5 55 L25 55 L35 40 L45 70 L60 30 L70 55 L95 55" stroke="#ff4d4f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards" role="list">
+      <div class="card" role="listitem">
+        <h3>API Endpoints</h3>
+        <ul>
+          {% for name, url in endpoints.items %}
+            <li><a href="{{ url }}">{{ name|capfirst }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="card" role="listitem">
+        <h3>Quick Links</h3>
+        <p>Use the admin to manage data or explore the API endpoints.</p>
+      </div>
+      <div class="card" role="listitem">
+        <h3>Status</h3>
+        <p>Backend running. Visit <a href="/api/">/api/</a> for machine-readable endpoints.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© {{ now|date:'Y' }} Medi Track</footer>
+</body>
+</html>
